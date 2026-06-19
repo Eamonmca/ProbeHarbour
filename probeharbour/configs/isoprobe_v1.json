@@ -1,0 +1,51 @@
+{
+  "_name": "isoprobe_v1",
+  "_description": "isoprobe V1 scoring. Based on 10x guide CG000683 Rev B with revised non-preferred weight (>0) to cover splice-site-constrained junctions (33% of existing V1 panel uses non-preferred dinucs, GG=21%).",
+  "_source": "Derived from 10x guide + analysis of existing V1 panel dinucleotide distribution (nb35/nb36)",
+
+  "dinuc_mode": "tiers",
+  "_dinuc_tiers": {
+    "preferred":     {"dinucs": ["AT", "TA", "GA", "AG"], "weight": 1.0},
+    "neutral":       {"dinucs": ["TT", "CT", "CA", "TC", "AC", "CC", "TG", "AA"], "weight": 0.5},
+    "non_preferred": {"dinucs": ["CG", "GT", "GG", "GC"], "weight": 0.2}
+  },
+
+  "flags": {
+    "does_not_meet_tm_constraints": {
+      "type": "range",
+      "col": "tm_full",
+      "lo": 68.0,
+      "hi": 82.0,
+      "gate": "hard",
+      "_note": "10x guide: full length Tm between 68C and 82C"
+    },
+    "arm_tm_out_of_range": {
+      "type": "range_both",
+      "col_a": "tm_L",
+      "col_b": "tm_R",
+      "lo": 50.0,
+      "hi": 70.0,
+      "gate": "hard",
+      "_note": "10x guide: between 50C and 70C for each arm separately"
+    },
+    "has_5g_repeat": {
+      "type": "fail",
+      "col": "has_5g_repeat",
+      "gate": "hard",
+      "_note": "10x guide: five or more consecutive G bases should be avoided"
+    },
+    "has_simple_repeat": {
+      "type": "fail",
+      "col": "has_simple_repeat",
+      "gate": "hard",
+      "_note": "10x guide: avoid homopolymer repeats or sequences with low complexity"
+    },
+    "potential_homodimer": {
+      "type": "threshold",
+      "col": "mfe_homodimer",
+      "lt": -14.0,
+      "gate": "soft",
+      "_note": "Secondary structure penalty"
+    }
+  }
+}

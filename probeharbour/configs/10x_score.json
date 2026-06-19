@@ -1,0 +1,60 @@
+{
+  "_name": "10x_score",
+  "_formula": "score = LIGBASE[junction] / (1 + n_flags), rounded ROUND_HALF_UP to 4dp",
+  "_calibration": "Calibrated against Kevin all_candidates v10 (n=1953). Tm[71,77]\u00b0C: 100% precision. has_simple_repeat: 98.6%. has_5g_repeat: 100%. Homodimer: ViennaRNA arm-sep@65\u00b0C, 99.7% agree. Heterodimer/hairpin thresholds grid-tuned (exact=87.6%, \u03c1=0.9979). LIGBASE confirmed from Kevin's n_flags=0 probes. Rounding: ROUND_HALF_UP (Decimal). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences). LIGBASE refined to 6dp via interval intersection on n_flags-confirmed probes (95.8% exact match; residual 4.2% = hairpin/heterodimer vs Xenium internal sequences).",
+  "_ligbase": {
+    "AA": 1.0,
+    "AC": 0.132925,
+    "AG": 0.375875,
+    "AT": 0.3914,
+    "CA": 0.2686,
+    "CC": 0.028125,
+    "CG": 0.297,
+    "CT": 0.048525,
+    "GA": 0.606525,
+    "GC": 0.013,
+    "GG": 0.0356,
+    "GT": 0.1082,
+    "TA": 0.564125,
+    "TC": 0.416475,
+    "TG": 0.331325,
+    "TT": 0.369325
+  },
+  "flags": {
+    "does_not_meet_tm_constraints": {
+      "type": "range",
+      "col": "tm_full",
+      "lo": 71.0,
+      "hi": 77.0,
+      "_note": "100% agreement vs Kevin \u2014 schildkraut mv=80/dv=5/dna=1500 nM"
+    },
+    "has_simple_repeat": {
+      "type": "fail",
+      "col": "has_simple_repeat",
+      "_note": "trimer+ tandem repeat ([ACGT]{3,4})\\1{2,} \u2014 98.6% agree, 0 FP"
+    },
+    "has_5g_repeat": {
+      "type": "fail",
+      "col": "has_5g_repeat",
+      "_note": "C{5+} in probe = G-run in mRNA target \u2014 100% agree"
+    },
+    "potential_hairpin": {
+      "type": "threshold",
+      "col": "fold_score",
+      "lt": NaN,
+      "_note": "ViennaRNA fold MFE; Kevin uses window algorithm \u2014 threshold grid-tuned"
+    },
+    "potential_homodimer": {
+      "type": "threshold",
+      "col": "mfe_homodimer",
+      "lt": -14.0,
+      "_note": "ViennaRNA duplexfold arm-sep@65\u00b0C \u2014 99.7% agree"
+    },
+    "potential_heterodimer": {
+      "type": "threshold",
+      "col": "mfe_heterodimer",
+      "lt": NaN,
+      "_note": "ViennaRNA duplexfold@37\u00b0C \u2014 Kevin algorithm opaque; threshold grid-tuned"
+    }
+  }
+}

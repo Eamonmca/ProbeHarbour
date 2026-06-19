@@ -1,0 +1,98 @@
+{
+  "_name": "xenium_v1_human_combined",
+  "thermodynamics": {
+    "tm_arm_range": [
+      57.9,
+      69.8
+    ],
+    "tm_full_range": [
+      72.3,
+      82.6
+    ],
+    "fold_score_threshold": -10.0,
+    "gc_range": [
+      0.32,
+      0.55
+    ],
+    "p3_mv_conc": 10,
+    "p3_dv_conc": 20,
+    "p3_dntp_conc": 10,
+    "p3_dna_conc": 5000,
+    "p3_salt_corrections_method": "schildkraut"
+  },
+  "design": {
+    "arm_len": 20,
+    "slide": 5,
+    "n_best": 3,
+    "min_spacing": null,
+    "panel_min_spacing": 75
+  },
+  "filters": {
+    "allow_nonpref_dinuc": false,
+    "allow_homopolymer": false,
+    "allow_bad_fold": false,
+    "allow_bad_gc": false,
+    "allow_repeat": false
+  },
+  "mapping": {
+    "external_max_mismatches": 2,
+    "external_junction_tolerance": 8,
+    "match_max_cut_dist": 2,
+    "junction_hit_tolerance": 3
+  },
+  "blast": {
+    "word_size": 7,
+    "perc_identity": 85,
+    "num_alignments": 50,
+    "min_full_align_pct": 0.7,
+    "min_arm_align_pct": 0.6
+  },
+  "scoring": {
+    "fold_penalty_weight": 0.1,
+    "fold_penalty_base": 5.0,
+    "target_coverage_floor": 90.0,
+    "target_penalty_max": 5.0,
+    "full_off_target_penalty_weight": 3.0,
+    "arm_off_target_penalty_weight": 1.5,
+    "gc_penalty_max": 0.5,
+    "repeat_penalty": 3.0,
+    "good_score_threshold": 3.74,
+    "recommended_score_threshold": 4.65
+  },
+  "ligation_dinucleotide": {
+    "method": "rank_count_top4",
+    "_DIMER_SCORE": {
+      "GA": 2,
+      "AA": 2,
+      "AT": 2,
+      "TA": 2,
+      "CA": 1,
+      "TG": 1,
+      "AG": 1,
+      "GG": 1,
+      "CT": 0,
+      "TT": 0,
+      "GT": 0,
+      "CC": 0,
+      "TC": 0,
+      "AC": 0,
+      "GC": 0,
+      "CG": 0
+    }
+  },
+  "_sources": {
+    "panels": [
+      "xenium_v1_human_brain",
+      "xenium_v1_human_breast",
+      "xenium_v1_human_colon",
+      "xenium_v1_human_immunooncology",
+      "xenium_v1_human_lung",
+      "xenium_v1_human_multi",
+      "xenium_v1_human_skin"
+    ],
+    "gtf_primary": "/data/analysis/data_mcandrew/00_isoprobe/10x_panel/Annotation/Homo_sapiens.GRCh38.109.gtf.gz",
+    "fasta": "/data/analysis/data_mcandrew/00_isoprobe/10x_panel/Annotation/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz",
+    "n_probes_characterised": 13969,
+    "calibration_notebook": "nbs/10c_calibrate_v1_human_combined.ipynb"
+  }
+}

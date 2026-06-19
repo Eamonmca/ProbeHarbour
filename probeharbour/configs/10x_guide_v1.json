@@ -1,0 +1,51 @@
+{
+  "_name": "10x_guide_v1",
+  "_description": "Scoring config based on 10x CG000683 Rev B (July 2023) custom design guide. Uses 3-tier dinucleotide system with hard Tm gates.",
+  "_source": "10x Genomics Technical Note CG000683 Rev B - Species Standalone Custom and Advanced Custom Panel Design for Xenium In Situ",
+
+  "dinuc_mode": "tiers",
+  "_dinuc_tiers": {
+    "preferred":     {"dinucs": ["AT", "TA", "GA", "AG"], "weight": 1.0},
+    "neutral":       {"dinucs": ["TT", "CT", "CA", "TC", "AC", "CC", "TG", "AA"], "weight": 0.5},
+    "non_preferred": {"dinucs": ["CG", "GT", "GG", "GC"], "weight": 0.0}
+  },
+
+  "flags": {
+    "does_not_meet_tm_constraints": {
+      "type": "range",
+      "col": "tm_full",
+      "lo": 68.0,
+      "hi": 82.0,
+      "gate": "hard",
+      "_note": "10x guide: full length sequence Tm between 68C and 82C"
+    },
+    "arm_tm_out_of_range": {
+      "type": "range_both",
+      "col_a": "tm_L",
+      "col_b": "tm_R",
+      "lo": 50.0,
+      "hi": 70.0,
+      "gate": "hard",
+      "_note": "10x guide: between 50C and 70C for each arm separately"
+    },
+    "has_5g_repeat": {
+      "type": "fail",
+      "col": "has_5g_repeat",
+      "gate": "hard",
+      "_note": "10x guide: five or more consecutive G bases should be avoided"
+    },
+    "has_simple_repeat": {
+      "type": "fail",
+      "col": "has_simple_repeat",
+      "gate": "hard",
+      "_note": "10x guide: avoid homopolymer repeats or sequences with low complexity"
+    },
+    "potential_homodimer": {
+      "type": "threshold",
+      "col": "mfe_homodimer",
+      "lt": -14.0,
+      "gate": "soft",
+      "_note": "Secondary structure penalty — not explicitly in guide but good practice"
+    }
+  }
+}

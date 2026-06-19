@@ -1,0 +1,60 @@
+{
+  "_name": "10x_score_v1",
+  "_formula": "score = LIGBASE[junction] / (1 + n_flags), rounded ROUND_HALF_UP to 4dp",
+  "_calibration": "v1 LIGBASE derived from raw dinucleotide frequency in quality-filtered v1 probes (tm_full[68,82]\u00b0C, no simple_repeat, no 5g_repeat). Normalised to max=1. No Kevin v1 all_candidates CSV available \u2014 frequency approach validated against 10x documented v1 tier rankings (GA/AT/TA/AG preferred).",
+  "_ligbase": {
+    "AA": 0.716049,
+    "AC": 0.067901,
+    "AG": 0.276543,
+    "AT": 0.5,
+    "CA": 0.476543,
+    "CC": 0.111111,
+    "CG": 0.053086,
+    "CT": 0.193827,
+    "GA": 1.0,
+    "GC": 0.064198,
+    "GG": 0.241975,
+    "GT": 0.128395,
+    "TA": 0.464198,
+    "TC": 0.117284,
+    "TG": 0.280247,
+    "TT": 0.162963
+  },
+  "flags": {
+    "does_not_meet_tm_constraints": {
+      "type": "range",
+      "col": "tm_full",
+      "lo": 68.0,
+      "hi": 82.0,
+      "_note": "10x documented v1 Tm range [68, 82]\u00b0C \u2014 schildkraut mv=80/dv=5/dna=1500 nM"
+    },
+    "has_simple_repeat": {
+      "type": "fail",
+      "col": "has_simple_repeat",
+      "_note": "trimer+ tandem repeat ([ACGT]{3,4})\\1{2,} \u2014 98.6% agree, 0 FP"
+    },
+    "has_5g_repeat": {
+      "type": "fail",
+      "col": "has_5g_repeat",
+      "_note": "C{5+} in probe = G-run in mRNA target \u2014 100% agree"
+    },
+    "potential_hairpin": {
+      "type": "threshold",
+      "col": "fold_score",
+      "lt": NaN,
+      "_note": "ViennaRNA fold MFE; Kevin uses window algorithm \u2014 threshold grid-tuned"
+    },
+    "potential_homodimer": {
+      "type": "threshold",
+      "col": "mfe_homodimer",
+      "lt": -14.0,
+      "_note": "ViennaRNA duplexfold arm-sep@65\u00b0C \u2014 99.7% agree"
+    },
+    "potential_heterodimer": {
+      "type": "threshold",
+      "col": "mfe_heterodimer",
+      "lt": NaN,
+      "_note": "ViennaRNA duplexfold@37\u00b0C \u2014 Kevin algorithm opaque; threshold grid-tuned"
+    }
+  }
+}

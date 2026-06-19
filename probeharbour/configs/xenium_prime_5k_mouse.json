@@ -1,0 +1,117 @@
+{
+  "_name": "xenium_prime_5k_mouse",
+  "thermodynamics": {
+    "tm_arm_range": [
+      50.2,
+      61.9
+    ],
+    "tm_full_range": [
+      68.6,
+      74.2
+    ],
+    "fold_score_threshold": -7.6,
+    "gc_range": [
+      0.38,
+      0.53
+    ],
+    "p3_mv_conc": 10,
+    "p3_dv_conc": 20,
+    "p3_dntp_conc": 10,
+    "p3_dna_conc": 5000,
+    "p3_salt_corrections_method": "schildkraut"
+  },
+  "design": {
+    "arm_len": 16,
+    "slide": 5,
+    "n_best": 3,
+    "min_spacing": null,
+    "panel_min_spacing": 75
+  },
+  "filters": {
+    "allow_nonpref_dinuc": false,
+    "allow_homopolymer": false,
+    "allow_bad_fold": false,
+    "allow_bad_gc": false,
+    "allow_repeat": false
+  },
+  "mapping": {
+    "external_max_mismatches": 2,
+    "external_junction_tolerance": 8,
+    "match_max_cut_dist": 2,
+    "junction_hit_tolerance": 3
+  },
+  "blast": {
+    "word_size": 7,
+    "perc_identity": 85,
+    "num_alignments": 50,
+    "min_full_align_pct": 0.7,
+    "min_arm_align_pct": 0.6
+  },
+  "scoring": {
+    "metric_percentiles": {
+      "tm_arm": {
+        "p5": 50.2,
+        "p25": 54.0,
+        "p75": 58.6,
+        "p95": 61.9
+      },
+      "tm_full": {
+        "p5": 68.6,
+        "p25": 70.5,
+        "p75": 73.2,
+        "p95": 74.2
+      },
+      "fold_score": {
+        "p5": -7.6,
+        "p25": -4.9
+      },
+      "gc": {
+        "p5": 0.38,
+        "p25": 0.41,
+        "p75": 0.5,
+        "p95": 0.53
+      }
+    },
+    "weights": {
+      "tm_arm": 2.0,
+      "tm_full": 1.5,
+      "fold": 0.5,
+      "dinuc": 1.5,
+      "gc": 0.5,
+      "blast": 1.0,
+      "repeat": 0.5,
+      "homopoly": 0.5
+    },
+    "good_score_threshold": 0.9027,
+    "recommended_score_threshold": 0.9659
+  },
+  "ligation_dinucleotide": {
+    "method": "rank_count_top4",
+    "_DIMER_SCORE": {
+      "AA": 2,
+      "GA": 2,
+      "CA": 2,
+      "TA": 2,
+      "TG": 1,
+      "AG": 1,
+      "CT": 1,
+      "TT": 1,
+      "GG": 0,
+      "TC": 0,
+      "GT": 0,
+      "AT": 0,
+      "CG": 0,
+      "CC": 0,
+      "AC": 0,
+      "GC": 0
+    }
+  },
+  "_sources": {
+    "panel_bed": "/data/analysis/data_mcandrew/00_isoprobe/10x_panel/5K/xenium_mouse_5K_gene_expression_panel_probe_locations.bed",
+    "gtf_primary": "/data/analysis/data_mcandrew/00_allos_manuscript/allos/data/Mus_musculus.GRCm39.109.gtf.gz",
+    "gtf_bed_build": "/data/analysis/data_mcandrew/00_allos_manuscript/allos/data/Mus_musculus.GRCm38.102.gtf.gz",
+    "fasta": "/data/analysis/data_mcandrew/00_allos_manuscript/allos/data/Mus_musculus.GRCm39.dna.primary_assembly.fa.gz",
+    "n_probes_characterised": 9091,
+    "calibration_notebook": "nbs/10a_calibrate_5k_mouse.ipynb"
+  }
+}
