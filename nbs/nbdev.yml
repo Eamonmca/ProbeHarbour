@@ -1,0 +1,9 @@
+project:
+  output-dir: _docs
+
+website:
+  title: "probeharbour"
+  site-url: "https://emcandrew.github.io/ProbeHarbour"
+  description: "Isoform-resolved spatial transcriptomics probe design"
+  repo-branch: main
+  repo-url: "https://github.com/emcandrew/ProbeHarbour"

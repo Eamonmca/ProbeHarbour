@@ -1,0 +1,15 @@
+website:
+  sidebar:
+    contents:
+      - index.ipynb
+      - 00_config.ipynb
+      - 01_thermodynamics.ipynb
+      - 02_probe.ipynb
+      - 03_coordinates.ipynb
+      - 04_design.ipynb
+      - 05_filters.ipynb
+      - 06_loaders.ipynb
+      - 07_blast.ipynb
+      - 08_characterize.ipynb
+      - 09_viz.ipynb
+      - 10_store.ipynb
